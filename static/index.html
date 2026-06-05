@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTrip AI - Intelligent Travel Planning Agent</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <!-- Container for the entire application -->
+    <div id="app">
+
+        <!--  INPUT SCREEN  -->
+        <div id="input-screen" class="view-container active">
+            <!-- Header bar inside input screen -->
+            <header class="main-header">
+                <div class="logo-area">
+                    <div class="logo-icon"><i class="fa-solid fa-plane-departure"></i></div>
+                    <div class="logo-text-group">
+                        <span class="logo-title">SmartTrip AI</span>
+                        <span class="logo-subtitle">Intelligent Travel Planning Agent</span>
+                    </div>
+                </div>
+                <nav class="header-nav">
+                    <a href="#" class="nav-link active" onclick="navigateTo('home'); return false;">Home</a>
+                    <a href="#" class="nav-link" onclick="navigateTo('mytrips'); return false;">My Trips</a>
+                    <a href="#" class="nav-link" onclick="navigateTo('profile'); return false;">Profile</a>
+                    <div class="profile-avatar" onclick="toggleProfileMenu()" style="cursor: pointer;">
+                        <div id="user-avatar-display" class="avatar-circle">S</div>
+                        <img id="user-avatar-img" style="display: none;"
+                            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100"
+                            alt="Profile">
+                        <div id="profile-dropdown" class="profile-dropdown" style="display: none;">
+                            <div class="dropdown-user-info">
+                                <div id="dropdown-avatar" class="dropdown-avatar-circle">S</div>
+                                <div>
+                                    <p id="dropdown-username" style="font-weight: 700; margin: 0;">Sarah Anderson</p>
+                                    <p id="dropdown-email"
+                                        style="font-size: 0.8rem; color: #6b7280; margin: 2px 0 0 0;">
+                                        sarah@smarttrip.com</p>
+                                </div>
+                            </div>
+                            <hr style="margin: 10px 0; border: none; border-top: 1px solid #e5e7eb;">
+                            <a href="#" onclick="navigateTo('profile'); toggleProfileMenu(); return false;"
+                                class="dropdown-link">
+                                <i class="fa-solid fa-user"></i> My Profile
+                            </a>
+                            <a href="#" onclick="navigateTo('mytrips'); toggleProfileMenu(); return false;"
+                                class="dropdown-link">
+                                <i class="fa-solid fa-suitcase"></i> My Trips
+                            </a>
+                            <hr style="margin: 10px 0; border: none; border-top: 1px solid #e5e7eb;">
+                            <a href="#" onclick="logoutAccount(); return false;" class="dropdown-link danger">
+                                <i class="fa-solid fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+
+            <div class="hero-section">
+                <div class="hero-copy">
+                    <span class="hero-pill">Travel Smarter with AI</span>
+                    <h1>Seamlessly book your next escape.</h1>
+                    <p>Get a beautifully curated itinerary, hotel recommendations, transport estimates, and packing
+                        advice—all powered by a single intelligent travel agent.</p>
+                    <div class="hero-actions">
+                        <button class="btn-primary-plan hero-cta" onclick="generateTravelPlan()">Start Planning
+                            Now</button>
+                    </div>
+                </div>
+                <div class="hero-image-container">
+                    <img src="/images/summary_beach.png" alt="Travel hero" class="hero-illustration">
+                </div>
+            </div>
+
+            <div class="input-content">
+                <!-- Left side: Illustration & Pitch -->
+                <div class="pitch-side">
+                    <div class="feature-pill">✨ AI-Powered Travel Magic</div>
+                    <h1>Your Perfect Trip,<br /><span class="highlight-text">Powered by AI</span></h1>
+                    <p class="pitch-description">
+                        <span class="pitch-excerpt">Personalized itineraries, hotel recommendations, weather updates,
+                            transport details, and smart packing advice — all in one place.</span>
+                        <span class="pitch-full" id="pitch-full" style="display:none;"> Tell us where you want to go,
+                            how much you want to spend, and for how many days. Our intelligent travel agent will create
+                            a complete, personalized itinerary with the best hotels, real-time weather insights,
+                            transport details, and smart packing advice—all optimized for your budget.</span>
+                        <button type="button" id="readmore-toggle" class="readmore-toggle" aria-expanded="false"
+                            onclick="toggleReadMore()">Read more</button>
+                    </p>
+
+                    <div class="features-showcase">
+                        <div class="feature-item">
+                            <div class="feature-icon magic-icon">
+                                <i class="fa-solid fa-sparkles"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h3>Smart Itineraries</h3>
+                                <p>AI-crafted day-by-day plans with attractions, restaurants & activities perfectly
+                                    matched to your interests</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon hotel-icon">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h3>Best Hotels</h3>
+                                <p>Curated recommendations with real ratings, prices, and amenities that fit your budget
+                                    perfectly</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon weather-icon">
+                                <i class="fa-solid fa-cloud-rain"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h3>Weather Smart</h3>
+                                <p>Real-time weather data & intelligent packing advice so you're always prepared for any
+                                    conditions</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon budget-icon">
+                                <i class="fa-solid fa-coins"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h3>Budget Optimized</h3>
+                                <p>Smart cost breakdowns with transport, hotel, and meal estimates so you stay within
+                                    budget</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pitch-stats">
+                        <div class="stat">
+                            <span class="stat-number">10K+</span>
+                            <span class="stat-label">Plans Created</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">4.8★</span>
+                            <span class="stat-label">User Rating</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">99%</span>
+                            <span class="stat-label">In Budget</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right side: Planning Form -->
+                <div class="form-side">
+                    <div class="form-card">
+                        <!-- API Key Input (always active for Live Mode unless env key is loaded) -->
+                        <div id="api-key-container" class="form-group">
+                            <label for="input-api-key">OpenAI API Key</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-key icon-prefix"></i>
+                                <input type="password" id="input-api-key" placeholder="sk-..." onchange="saveApiKey()">
+                            </div>
+                            <span class="field-help">Your API key is saved locally in your browser session.</span>
+                        </div>
+
+                        <div class="form-action-row">
+                            <button class="btn-secondary-clear" onclick="clearMemory()" type="button">
+                                <i class="fa-solid fa-trash"></i> Clear Memory
+                            </button>
+                        </div>
+
+                        <div id="toast-container" class="toast-container"></div>
+
+                        <div class="form-group">
+                            <label for="input-departure">Departure City</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-plane-departure icon-prefix"></i>
+                                <input type="text" id="input-departure" placeholder="e.g., Islamabad, Pakistan"
+                                    value="Islamabad, Pakistan">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-destination">Destination</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-location-dot icon-prefix"></i>
+                                <input type="text" id="input-destination" placeholder="e.g., Murree, Pakistan"
+                                    value="Murree, Pakistan">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-budget">Budget (PKR / Local)</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-wallet icon-prefix"></i>
+                                <input type="text" id="input-budget" placeholder="e.g., 20,000" value="20,000">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-days">Number of Days</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-calendar-days icon-prefix"></i>
+                                <input type="number" id="input-days" placeholder="e.g., 3" min="1" max="14" value="3">
+                            </div>
+                        </div>
+
+                        <button id="btn-plan-trip" class="btn-primary-plan" onclick="generateTravelPlan()">
+                            <i class="fa-solid fa-plane-up"></i> Plan My Trip
+                        </button>
+                        <div class="plan-asset" aria-hidden="true">
+                            <!-- Premium Animated Family & Airplane Travel Postcard -->
+                            <svg class="travel-animation-svg" viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"
+                                preserveAspectRatio="xMidYMid slice">
+                                <defs>
+                                    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#f0f9ff" />
+                                        <stop offset="100%" stop-color="#bae6fd" />
+                                    </linearGradient>
+                                    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#ffffff" />
+                                        <stop offset="100%" stop-color="#f1f5f9" />
+                                    </linearGradient>
+                                    <linearGradient id="planeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#3b82f6" />
+                                        <stop offset="100%" stop-color="#1d4ed8" />
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Sky Background of the postcard -->
+                                <rect width="400" height="160" fill="url(#skyGrad)" />
+
+                                <!-- Sun glowing in sky -->
+                                <circle cx="360" cy="30" r="15" fill="#fef08a" opacity="0.6" />
+                                <circle cx="360" cy="30" r="22" fill="#fef08a" opacity="0.3" />
+
+                                <!-- Rolling hills at bottom -->
+                                <path d="M-20 145 Q 100 132, 220 144 T 420 136 L 420 160 L -20 160 Z" fill="#e2e8f0" />
+                                <path d="M-20 150 Q 140 140, 290 148 T 420 143 L 420 160 L -20 160 Z" fill="#cbd5e1" />
+
+                                <!-- Drifting clouds in the background -->
+                                <g class="cloud cloud-1">
+                                    <path
+                                        d="M 0 10 A 10 10 0 0 1 18 6 A 14 14 0 0 1 45 4 A 12 12 0 0 1 65 10 L 65 20 L 0 20 Z"
+                                        fill="url(#cloudGrad)" opacity="0.85" />
+                                </g>
+                                <g class="cloud cloud-2">
+                                    <path
+                                        d="M 0 6 A 8 8 0 0 1 14 3 A 11 11 0 0 1 35 2 A 9 9 0 0 1 50 6 L 50 15 L 0 15 Z"
+                                        fill="url(#cloudGrad)" opacity="0.75" />
+                                </g>
+
+                                <!-- Flight path / contrail -->
+                                <path d="M -30 65 Q 120 25, 260 42 T 430 20" stroke="#93c5fd" stroke-width="2.5"
+                                    stroke-dasharray="6,4" fill="none" opacity="0.75" />
+
+                                <!-- Happy Family walking with luggage -->
+                                <g class="family-group">
+                                    <!-- Father -->
+                                    <g class="family-member father">
+                                        <g transform="translate(130, 95)">
+                                            <!-- Legs -->
+                                            <line x1="7" y1="35" x2="7" y2="48" stroke="#1e293b" stroke-width="3.5"
+                                                stroke-linecap="round" />
+                                            <line x1="15" y1="35" x2="15" y2="48" stroke="#1e293b" stroke-width="3.5"
+                                                stroke-linecap="round" />
+                                            <!-- Body/Shirt -->
+                                            <rect x="1" y="15" width="20" height="22" rx="4" fill="#2563eb" />
+                                            <!-- Head -->
+                                            <circle cx="11" cy="7" r="7" fill="#fed7aa" />
+                                            <!-- Cap/Hair -->
+                                            <path d="M 4 5 Q 11 -2, 18 5 L 15 0 L 7 0 Z" fill="#1e293b" />
+                                            <!-- Waving arm -->
+                                            <line x1="2" y1="18" x2="-6" y2="9" stroke="#fed7aa" stroke-width="3"
+                                                stroke-linecap="round" />
+                                            <!-- Hand holding boy -->
+                                            <line x1="20" y1="20" x2="26" y2="28" stroke="#fed7aa" stroke-width="3"
+                                                stroke-linecap="round" />
+                                            <!-- Backpack -->
+                                            <rect x="-4" y="17" width="6" height="15" rx="2" fill="#d97706" />
+                                        </g>
+                                    </g>
+
+                                    <!-- Boy holding dad's hand -->
+                                    <g class="family-member boy">
+                                        <g transform="translate(162, 112)">
+                                            <!-- Legs -->
+                                            <line x1="5" y1="22" x2="5" y2="33" stroke="#1e293b" stroke-width="2.5"
+                                                stroke-linecap="round" />
+                                            <line x1="11" y1="22" x2="11" y2="33" stroke="#1e293b" stroke-width="2.5"
+                                                stroke-linecap="round" />
+                                            <!-- Shirt -->
+                                            <rect x="1" y="10" width="14" height="13" rx="3" fill="#10b981" />
+                                            <!-- Head -->
+                                            <circle cx="8" cy="5" r="5" fill="#fed7aa" />
+                                            <!-- Hair -->
+                                            <path d="M 3 4 Q 8 0, 13 4" stroke="#1e293b" stroke-width="2" fill="none" />
+                                            <!-- Hand holding dad -->
+                                            <line x1="2" y1="12" x2="-4" y2="10" stroke="#fed7aa" stroke-width="2.5"
+                                                stroke-linecap="round" />
+                                            <!-- Hand holding sister -->
+                                            <line x1="14" y1="12" x2="19" y2="20" stroke="#fed7aa" stroke-width="2.5"
+                                                stroke-linecap="round" />
+                                        </g>
+                                    </g>
+
+                                    <!-- Girl holding brother's hand -->
+                                    <g class="family-member girl">
+                                        <g transform="translate(182, 115)">
+                                            <!-- Legs -->
+                                            <line x1="5" y1="19" x2="5" y2="30" stroke="#1e293b" stroke-width="2.5"
+                                                stroke-linecap="round" />
+                                            <line x1="11" y1="19" x2="11" y2="30" stroke="#1e293b" stroke-width="2.5"
+                                                stroke-linecap="round" />
+                                            <!-- Dress -->
+                                            <path d="M 4 8 L 12 8 L 15 19 L 1 19 Z" fill="#f59e0b" />
+                                            <!-- Head -->
+                                            <circle cx="8" cy="4" r="4.5" fill="#fed7aa" />
+                                            <!-- Hair pigtails -->
+                                            <circle cx="2" cy="2" r="2.5" fill="#78350f" />
+                                            <circle cx="14" cy="2" r="2.5" fill="#78350f" />
+                                            <!-- Arms -->
+                                            <line x1="2" y1="10" x2="-2" y2="16" stroke="#fed7aa" stroke-width="2.5"
+                                                stroke-linecap="round" />
+                                            <line x1="13" y1="10" x2="18" y2="16" stroke="#fed7aa" stroke-width="2.5"
+                                                stroke-linecap="round" />
+                                        </g>
+                                    </g>
+
+                                    <!-- Mother holding girl's hand and suitcase -->
+                                    <g class="family-member mother">
+                                        <g transform="translate(204, 98)">
+                                            <!-- Legs -->
+                                            <line x1="6" y1="32" x2="6" y2="45" stroke="#1e293b" stroke-width="3.5"
+                                                stroke-linecap="round" />
+                                            <line x1="14" y1="32" x2="14" y2="45" stroke="#1e293b" stroke-width="3.5"
+                                                stroke-linecap="round" />
+                                            <!-- Dress -->
+                                            <path d="M 3 15 L 17 15 L 21 33 L -1 33 Z" fill="#ec4899" />
+                                            <!-- Head -->
+                                            <circle cx="10" cy="7" r="6.5" fill="#fed7aa" />
+                                            <!-- Hair -->
+                                            <path d="M 3 8 C 3 1, 17 1, 17 8 L 16 16 L 4 16 Z" fill="#111827" />
+                                            <!-- Arm holding girl -->
+                                            <line x1="1" y1="18" x2="-5" y2="25" stroke="#fed7aa" stroke-width="3"
+                                                stroke-linecap="round" />
+                                            <!-- Arm pulling luggage -->
+                                            <line x1="19" y1="18" x2="27" y2="28" stroke="#fed7aa" stroke-width="3"
+                                                stroke-linecap="round" />
+                                        </g>
+                                    </g>
+
+                                    <!-- Suitcase rolling behind mother -->
+                                    <g class="suitcase">
+                                        <g transform="translate(234, 122)">
+                                            <!-- Handle -->
+                                            <line x1="-3" y1="1" x2="-10" y2="-12" stroke="#475569" stroke-width="2.5"
+                                                stroke-linecap="round" />
+                                            <!-- Body -->
+                                            <rect x="-3" y="0" width="16" height="22" rx="3" fill="#8b5cf6" />
+                                            <rect x="1" y="4" width="8" height="14" rx="1" fill="#c084fc"
+                                                opacity="0.6" />
+                                            <!-- Wheels -->
+                                            <circle cx="0" cy="23" r="2.5" fill="#1e293b" />
+                                            <circle cx="10" cy="23" r="2.5" fill="#1e293b" />
+                                        </g>
+                                    </g>
+                                </g>
+
+                                <!-- Beautiful Airplane soaring above -->
+                                <g class="airplane-group">
+                                    <g class="airplane-body">
+                                        <!-- Engine Thrust -->
+                                        <path d="M -26 6 L -35 5 L -26 8 Z" fill="#fdba74" opacity="0.8" />
+                                        <path d="M -26 6 L -42 6 L -26 7 Z" fill="#fef08a" opacity="0.9" />
+
+                                        <!-- Fuselage -->
+                                        <path
+                                            d="M -26 3 C -13 -3, 10 -4, 25 3 C 30 5, 34 8, 38 10 C 34 11, 28 12, 20 12 L -22 12 C -25 12, -27 8, -26 3 Z"
+                                            fill="#ffffff" stroke="#cbd5e1" stroke-width="0.5" />
+                                        <path d="M 22 6 L 38 10 L 20 12 Z" fill="#f8fafc" />
+
+                                        <!-- Tail fin -->
+                                        <path d="M -19 4 L -27 -14 C -28 -16, -25 -16, -23 -15 L -11 4 Z"
+                                            fill="url(#planeGrad)" />
+                                        <path d="M -23 -15 L -26 -14 L -19 4 L -16 4 Z" fill="#1e40af" opacity="0.3" />
+
+                                        <!-- Cabin Windows -->
+                                        <circle cx="-9" cy="6" r="1" fill="#1e3a8a" />
+                                        <circle cx="-4" cy="6" r="1" fill="#1e3a8a" />
+                                        <circle cx="1" cy="6" r="1" fill="#1e3a8a" />
+                                        <circle cx="6" cy="6" r="1" fill="#1e3a8a" />
+                                        <circle cx="11" cy="6" r="1" fill="#1e3a8a" />
+                                        <circle cx="16" cy="6" r="1" fill="#1e3a8a" />
+
+                                        <!-- Windshield -->
+                                        <path d="M 24 4 L 28 6 L 23 8 Z" fill="#1e3a8a" />
+
+                                        <!-- Back Wing -->
+                                        <path d="M -4 12 L -16 28 L -10 28 L 3 12 Z" fill="#94a3b8" />
+
+                                        <!-- Jet Engine under wing -->
+                                        <rect x="-7" y="10" width="13" height="5" rx="1.5" fill="#475569" />
+                                        <circle cx="5" cy="12.5" r="2.5" fill="#e2e8f0" />
+                                        <circle cx="-7" cy="12.5" r="2.5" fill="#1e293b" />
+
+                                        <!-- Front Wing -->
+                                        <path d="M 0 8 L -14 34 C -15 36, -11 36, -9 34 L 8 8 Z"
+                                            fill="url(#planeGrad)" />
+                                        <path d="M -9 34 L -14 34 L 0 8 L 3 8 Z" fill="#1e40af" opacity="0.3" />
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= DASHBOARD LAYOUT (POST-PLAN SCREEN) ================= -->
+        <div id="dashboard-screen" class="view-container">
+            <div class="dashboard-wrapper">
+
+                <!-- Left Sidebar Navigation -->
+                <aside class="sidebar">
+                    <div class="sidebar-brand">
+                        <div class="logo-icon"><i class="fa-solid fa-plane-departure"></i></div>
+                        <div class="brand-name">SmartTrip AI</div>
+                    </div>
+
+                    <nav class="sidebar-nav">
+                        <button class="sidebar-link active" onclick="switchTab('itinerary')">
+                            <i class="fa-solid fa-route"></i> Itinerary
+                        </button>
+                        <button class="sidebar-link" onclick="switchTab('hotels')">
+                            <i class="fa-solid fa-hotel"></i> Hotels
+                        </button>
+                        <button class="sidebar-link" onclick="switchTab('transport')">
+                            <i class="fa-solid fa-bus"></i> Transport
+                        </button>
+                        <button class="sidebar-link" onclick="switchTab('flights')">
+                            <i class="fa-solid fa-plane"></i> Flights
+                        </button>
+                        <button class="sidebar-link" onclick="switchTab('weather')">
+                            <i class="fa-solid fa-cloud-sun"></i> Weather
+                        </button>
+                        <button class="sidebar-link" onclick="switchTab('packing')">
+                            <i class="fa-solid fa-list-check"></i> Packing List
+                        </button>
+                        <button class="sidebar-link" onclick="switchTab('summary')">
+                            <i class="fa-solid fa-chart-pie"></i> Summary
+                        </button>
+                        <button class="sidebar-link" onclick="switchTab('reasoning')">
+                            <i class="fa-solid fa-brain"></i> Reasoning Log
+                        </button>
+                    </nav>
+
+                    <button class="btn-new-plan" onclick="resetToInputScreen()">
+                        <i class="fa-solid fa-circle-plus"></i> New Plan
+                    </button>
+                </aside>
+
+                <!-- Right Content Area -->
+                <main class="dashboard-content">
+
+                    <!-- Top Status Bar -->
+                    <div class="content-header">
+                        <div id="dashboard-title-area">
+                            <h2 id="trip-title">Your Trip to Murree</h2>
+                            <p id="trip-meta">3 Days &bull; Budget: 20,000 PKR</p>
+                        </div>
+                        <div class="agent-badge-area">
+                            <span id="active-mode-badge" class="agent-badge-live">Live Mode</span>
+                        </div>
+                    </div>
+
+                    <!-- TAB 1: ITINERARY VIEW -->
+                    <div id="tab-itinerary" class="tab-view active">
+                        <div class="itinerary-list" id="itinerary-cards-container">
+                            <!-- Dynamic Day Cards will be inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: HOTELS VIEW -->
+                    <div id="tab-hotels" class="tab-view">
+                        <div class="tab-title-row">
+                            <div>
+                                <h3>Hotel Suggestions</h3>
+                                <p class="tab-subtitle">Recommended hotels within your budget.</p>
+                            </div>
+                            <div class="sort-control">
+                                <label for="hotel-sort">Sort by:</label>
+                                <select id="hotel-sort" onchange="sortHotels()">
+                                    <option value="price-low">Price (Low to High)</option>
+                                    <option value="price-high">Price (High to Low)</option>
+                                    <option value="stars">Rating (Stars)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="hotels-list" id="hotels-cards-container">
+                            <!-- Dynamic Hotel Cards will be inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: TRANSPORT VIEW -->
+                    <div id="tab-transport" class="tab-view">
+                        <div class="transport-header-row">
+                            <span class="transport-header-icon">🚌</span>
+                            <h3>Transport Options</h3>
+                        </div>
+
+                        <div class="transport-grid">
+                            <!-- Card 1: Coaster / Van (To Destination) -->
+                            <div class="transport-card transport-van-card">
+                                <div class="transport-card-header-badge">
+                                    <span id="trans-to-badge" class="transport-pill badge-popular">Most Popular</span>
+                                </div>
+                                <div class="transport-card-img">
+                                    <img src="/images/murree_arrival.png" alt="Coaster / Van"
+                                        onerror="this.src='/images/murree_arrival.png'">
+                                </div>
+                                <div class="transport-card-body">
+                                    <div class="transport-card-title-row">
+                                        <i class="fa-solid fa-bus"></i>
+                                        <h4 id="trans-to-type">Coaster / Van</h4>
+                                    </div>
+                                    <ul class="transport-bullets">
+                                        <li><i class="fa-solid fa-check"></i> <span id="trans-to-desc">From Islamabad /
+                                                Rawalpindi</span></li>
+                                        <li><i class="fa-solid fa-check"></i> Comfortable & Affordable</li>
+                                        <li><i class="fa-solid fa-check"></i> Travel Time: 1.5 - 2 hours</li>
+                                    </ul>
+                                    <div class="transport-price-wrapper">
+                                        <span class="transport-price-tag" id="trans-to-fare">PKR 700 - 1,000</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2: Private Car (Local Transport) -->
+                            <div class="transport-card transport-car-card">
+                                <div class="transport-card-header-badge">
+                                    <span id="trans-local-badge" class="transport-pill badge-families">Best for
+                                        Families</span>
+                                </div>
+                                <div class="transport-card-img">
+                                    <img src="/images/murree_return.png" alt="Private Car"
+                                        onerror="this.src='/images/murree_return.png'">
+                                </div>
+                                <div class="transport-card-body">
+                                    <div class="transport-card-title-row">
+                                        <i class="fa-solid fa-car"></i>
+                                        <h4 id="trans-local-type">Private Car</h4>
+                                    </div>
+                                    <ul class="transport-bullets">
+                                        <li><i class="fa-solid fa-check"></i> <span id="trans-local-desc">Flexible &
+                                                Comfortable</span></li>
+                                        <li><i class="fa-solid fa-check"></i> Door to Door Service</li>
+                                        <li><i class="fa-solid fa-check"></i> Travel Time: 1.5 - 2 hours</li>
+                                    </ul>
+                                    <div class="transport-price-wrapper">
+                                        <span class="transport-price-tag" id="trans-local-fare">PKR 2,500 - 4,000</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3: Local Taxi / Jeep (Return Trip) -->
+                            <div class="transport-card transport-taxi-card">
+                                <div class="transport-card-header-badge">
+                                    <span id="trans-return-badge" class="transport-pill badge-sightseeing">Local
+                                        Sightseeing</span>
+                                </div>
+                                <div class="transport-card-img">
+                                    <img src="/images/patriata_chairlift.png" alt="Local Taxi / Jeep"
+                                        onerror="this.src='/images/patriata_chairlift.png'">
+                                </div>
+                                <div class="transport-card-body">
+                                    <div class="transport-card-title-row">
+                                        <i class="fa-solid fa-taxi"></i>
+                                        <h4 id="trans-return-type">Local Taxi / Jeep</h4>
+                                    </div>
+                                    <ul class="transport-bullets">
+                                        <li><i class="fa-solid fa-check"></i> <span id="trans-return-desc">For Local
+                                                Travel in Murree</span></li>
+                                        <li><i class="fa-solid fa-check"></i> Jeep for Mall Road</li>
+                                        <li><i class="fa-solid fa-check"></i> Daily Rental Available</li>
+                                    </ul>
+                                    <div class="transport-price-wrapper">
+                                        <span class="transport-price-tag" id="trans-return-fare">PKR 500 - 1,500</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pro Tip Box -->
+                        <div class="transport-pro-tip">
+                            <div class="pro-tip-icon">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="pro-tip-content">
+                                <span class="pro-tip-badge">Pro Tip:</span>
+                                <span class="pro-tip-message">Book your transport in advance during peak season to avoid
+                                    last-minute hassle!</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: PACKING LIST VIEW -->
+                    <div id="tab-packing" class="tab-view">
+                        <h3>Packing List</h3>
+                        <p class="tab-subtitle">Things you should carry for your trip.</p>
+
+                        <div class="packing-grid" id="packing-container">
+                            <!-- Packing columns will be dynamically generated -->
+                        </div>
+                    </div>
+
+                    <!-- TAB: WEATHER VIEW -->
+                    <div id="tab-weather" class="tab-view">
+                        <h3>Weather Forecast</h3>
+                        <p class="tab-subtitle">Real-time weather details and clothing recommendations.</p>
+
+                        <div id="weather-card-container">
+                            <!-- Dynamic Weather content -->
+                        </div>
+                    </div>
+
+                    <!-- TAB: FLIGHTS VIEW -->
+                    <div id="tab-flights" class="tab-view">
+                        <h3>Flight Options</h3>
+                        <p class="tab-subtitle">Recommended flights matching your departure and destination.</p>
+
+                        <div class="flights-list" id="flights-cards-container">
+                            <!-- Dynamic Flight Cards or Empty State -->
+                        </div>
+                    </div>
+
+                    <!-- TAB 5: SUMMARY VIEW -->
+                    <div id="tab-summary" class="tab-view">
+                        <h3>Trip Summary</h3>
+                        <p class="tab-subtitle">Here is the overview of your trip.</p>
+
+                        <!-- KPI Row -->
+                        <div class="summary-kpi-row">
+                            <div class="kpi-card budget-kpi">
+                                <div class="kpi-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+                                <div class="kpi-text">
+                                    <span class="kpi-label">Total Budget</span>
+                                    <h3 id="kpi-budget">20,000 PKR</h3>
+                                    <span class="kpi-subtext">Estimated</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card days-kpi">
+                                <div class="kpi-icon"><i class="fa-solid fa-calendar-day"></i></div>
+                                <div class="kpi-text">
+                                    <span class="kpi-label">Total Days</span>
+                                    <h3 id="kpi-days">3 Days</h3>
+                                </div>
+                            </div>
+                            <div class="kpi-card cost-kpi">
+                                <div class="kpi-icon"><i class="fa-solid fa-calculator"></i></div>
+                                <div class="kpi-text">
+                                    <span class="kpi-label">Estimated Cost</span>
+                                    <h3 id="kpi-est-cost">18,500 PKR</h3>
+                                    <span id="kpi-status-badge" class="kpi-status-ok">(within budget)</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card destination-kpi">
+                                <div class="kpi-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                                <div class="kpi-text">
+                                    <span class="kpi-label">Destinations</span>
+                                    <h3 id="kpi-destination">Murree, Pakistan</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cost Breakdown and Ready banner -->
+                        <div class="summary-details-row">
+                            <!-- Breakdown Card -->
+                            <div class="breakdown-card">
+                                <h4>Cost Breakdown</h4>
+                                <ul class="breakdown-list">
+                                    <li>
+                                        <span>Transport</span>
+                                        <strong id="breakdown-transport">3,000 PKR</strong>
+                                    </li>
+                                    <li>
+                                        <span>Hotels</span>
+                                        <strong id="breakdown-hotels">12,000 PKR</strong>
+                                    </li>
+                                    <li>
+                                        <span>Food</span>
+                                        <strong id="breakdown-food">3,500 PKR</strong>
+                                    </li>
+                                    <li class="breakdown-total">
+                                        <span>Total</span>
+                                        <strong id="breakdown-total">18,500 PKR</strong>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Celebration Banner -->
+                            <div class="celebration-card">
+                                <div class="celebration-text">
+                                    <h4>Your Trip is Ready!</h4>
+                                    <p>Have a safe and memorable trip.</p>
+                                </div>
+                                <div class="celebration-image">
+                                    <img src="/images/summary_beach.png" alt="Suitcase Ready Graphic">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 6: REASONING LOG -->
+                    <div id="tab-reasoning" class="tab-view">
+                        <h3>Agent Reasoning Log</h3>
+                        <p class="tab-subtitle">Thought → Action → Observation steps recorded during planning.</p>
+                        <div id="reasoning-log-container" style="margin-top:12px;">
+                            <!-- Reasoning steps will be inserted here -->
+                        </div>
+                    </div>
+
+                </main>
+            </div>
+        </div>
+
+        <!--  LOADING OVERLAY -->
+        <div id="loading-overlay" class="overlay">
+            <div class="loader-card">
+                <div class="spinner"></div>
+                <h4 id="loading-text">Agent is Planning Your Trip...</h4>
+                <p>Calling LLM, calculating costs, and optimizing hotels.</p>
+            </div>
+        </div>
+
+        <!-- ================= MY TRIPS SCREEN ================= -->
+        <div id="mytrips-screen" class="view-container">
+            <header class="main-header">
+                <div class="logo-area">
+                    <div class="logo-icon"><i class="fa-solid fa-plane-departure"></i></div>
+                    <div class="logo-text-group">
+                        <span class="logo-title">SmartTrip AI</span>
+                        <span class="logo-subtitle">Intelligent Travel Planning Agent</span>
+                    </div>
+                </div>
+                <nav class="header-nav">
+                    <a href="#" class="nav-link" onclick="navigateTo('home'); return false;">Home</a>
+                    <a href="#" class="nav-link active" onclick="navigateTo('mytrips'); return false;">My Trips</a>
+                    <a href="#" class="nav-link" onclick="navigateTo('profile'); return false;">Profile</a>
+                    <div class="profile-avatar" onclick="toggleProfileMenu()" style="cursor: pointer;">
+                        <div id="user-avatar-display2" class="avatar-circle">S</div>
+                        <div id="profile-dropdown2" class="profile-dropdown" style="display: none;">
+                            <div class="dropdown-user-info">
+                                <div id="dropdown-avatar2" class="dropdown-avatar-circle">S</div>
+                                <div>
+                                    <p id="dropdown-username2" style="font-weight: 700; margin: 0;">Sarah Anderson</p>
+                                    <p id="dropdown-email2"
+                                        style="font-size: 0.8rem; color: #6b7280; margin: 2px 0 0 0;">
+                                        sarah@smarttrip.com</p>
+                                </div>
+                            </div>
+                            <hr style="margin: 10px 0; border: none; border-top: 1px solid #e5e7eb;">
+                            <a href="#" onclick="navigateTo('profile'); toggleProfileMenu(); return false;"
+                                class="dropdown-link">
+                                <i class="fa-solid fa-user"></i> My Profile
+                            </a>
+                            <a href="#" onclick="navigateTo('home'); toggleProfileMenu(); return false;"
+                                class="dropdown-link">
+                                <i class="fa-solid fa-home"></i> Home
+                            </a>
+                            <hr style="margin: 10px 0; border: none; border-top: 1px solid #e5e7eb;">
+                            <a href="#" onclick="logoutAccount(); return false;" class="dropdown-link danger">
+                                <i class="fa-solid fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+
+            <div class="page-container">
+                <div class="page-header">
+                    <h1>My Saved Trips</h1>
+                    <p>View all your previously planned travel itineraries</p>
+                </div>
+
+                <div class="trips-grid">
+                    <div class="trip-card">
+                        <div class="trip-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        </div>
+                        <div class="trip-content">
+                            <h3>Murree Adventure</h3>
+                            <p class="trip-meta"><i class="fa-solid fa-calendar"></i> 3 Days • <i
+                                    class="fa-solid fa-wallet"></i> 20,000 PKR</p>
+                            <p class="trip-desc">Beautiful hill station with outdoor activities and scenic views.</p>
+                            <button class="btn-trip-view"
+                                onclick="showToast('Coming Soon: Trip details view', false)">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="trip-card">
+                        <div class="trip-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        </div>
+                        <div class="trip-content">
+                            <h3>Islamabad Discovery</h3>
+                            <p class="trip-meta"><i class="fa-solid fa-calendar"></i> 2 Days • <i
+                                    class="fa-solid fa-wallet"></i> 15,000 PKR</p>
+                            <p class="trip-desc">Cultural exploration with Faisal Mosque and Margalla Hills.</p>
+                            <button class="btn-trip-view"
+                                onclick="showToast('Coming Soon: Trip details view', false)">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="trip-card">
+                        <div class="trip-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        </div>
+                        <div class="trip-content">
+                            <h3>Lahore Heritage</h3>
+                            <p class="trip-meta"><i class="fa-solid fa-calendar"></i> 4 Days • <i
+                                    class="fa-solid fa-wallet"></i> 30,000 PKR</p>
+                            <p class="trip-desc">Experience historic monuments and amazing food street.</p>
+                            <button class="btn-trip-view"
+                                onclick="showToast('Coming Soon: Trip details view', false)">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="empty-state" style="display: none; text-align: center; padding: 80px 20px;">
+                    <i class="fa-solid fa-suitcase-rolling"
+                        style="font-size: 4rem; color: #d1d5db; margin-bottom: 20px;"></i>
+                    <h3>No trips yet</h3>
+                    <p>Start planning your first trip to see it saved here!</p>
+                    <button class="btn-primary-plan" onclick="navigateTo('home'); return false;"
+                        style="margin-top: 20px;">
+                        <i class="fa-solid fa-plus"></i> Create First Trip
+                    </button>
+                </div>
+
+                <button class="btn-home-back" onclick="navigateTo('home'); return false;">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Home
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= PROFILE SCREEN ================= -->
+        <div id="profile-screen" class="view-container">
+            <header class="main-header">
+                <div class="logo-area">
+                    <div class="logo-icon"><i class="fa-solid fa-plane-departure"></i></div>
+                    <div class="logo-text-group">
+                        <span class="logo-title">SmartTrip AI</span>
+                        <span class="logo-subtitle">Intelligent Travel Planning Agent</span>
+                    </div>
+                </div>
+                <nav class="header-nav">
+                    <a href="#" class="nav-link" onclick="navigateTo('home'); return false;">Home</a>
+                    <a href="#" class="nav-link" onclick="navigateTo('mytrips'); return false;">My Trips</a>
+                    <a href="#" class="nav-link active" onclick="navigateTo('profile'); return false;">Profile</a>
+                    <div class="profile-avatar" onclick="toggleProfileMenu()" style="cursor: pointer;">
+                        <div id="user-avatar-display3" class="avatar-circle">S</div>
+                        <div id="profile-dropdown3" class="profile-dropdown" style="display: none;">
+                            <div class="dropdown-user-info">
+                                <div id="dropdown-avatar3" class="dropdown-avatar-circle">S</div>
+                                <div>
+                                    <p id="dropdown-username3" style="font-weight: 700; margin: 0;">Sarah Anderson</p>
+                                    <p id="dropdown-email3"
+                                        style="font-size: 0.8rem; color: #6b7280; margin: 2px 0 0 0;">
+                                        sarah@smarttrip.com</p>
+                                </div>
+                            </div>
+                            <hr style="margin: 10px 0; border: none; border-top: 1px solid #e5e7eb;">
+                            <a href="#" onclick="navigateTo('home'); toggleProfileMenu(); return false;"
+                                class="dropdown-link">
+                                <i class="fa-solid fa-home"></i> Home
+                            </a>
+                            <a href="#" onclick="navigateTo('mytrips'); toggleProfileMenu(); return false;"
+                                class="dropdown-link">
+                                <i class="fa-solid fa-suitcase"></i> My Trips
+                            </a>
+                            <hr style="margin: 10px 0; border: none; border-top: 1px solid #e5e7eb;">
+                            <a href="#" onclick="logoutAccount(); return false;" class="dropdown-link danger">
+                                <i class="fa-solid fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+
+            <div class="page-container">
+                <div class="profile-header">
+                    <div class="profile-avatar-large">
+                        <div id="profile-avatar-circle" class="avatar-circle-large">S</div>
+                    </div>
+                    <div class="profile-info">
+                        <h1 id="profile-username">Sarah Anderson</h1>
+                        <p class="profile-email" id="profile-email">sarah@smarttrip.com</p>
+                        <div class="profile-badges">
+                            <span class="badge"><i class="fa-solid fa-star"></i> Frequent Traveler</span>
+                            <span class="badge"><i class="fa-solid fa-fire"></i> 15 Trips Planned</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-sections">
+                    <div class="profile-section">
+                        <h3><i class="fa-solid fa-user-edit"></i> Edit Profile</h3>
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label style="display: block; font-weight: 600; margin-bottom: 8px;">Full Name</label>
+                            <input type="text" id="edit-name" placeholder="Enter your full name" value="Sarah Anderson"
+                                style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.9rem;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label style="display: block; font-weight: 600; margin-bottom: 8px;">Email</label>
+                            <input type="email" id="edit-email" placeholder="Enter your email"
+                                value="sarah@smarttrip.com"
+                                style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.9rem;">
+                        </div>
+                        <button class="btn-secondary" onclick="saveProfileChanges()"
+                            style="width: 100%; background-color: #2563eb; color: white; border: none; font-weight: 700; padding: 12px;">
+                            <i class="fa-solid fa-save"></i> Save Changes
+                        </button>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3><i class="fa-solid fa-cog"></i> Settings</h3>
+                        <div class="setting-item">
+                            <span>Preferred Currency</span>
+                            <select style="padding: 8px 12px; border-radius: 6px; border: 1px solid #e5e7eb;">
+                                <option>PKR (Pakistani Rupee)</option>
+                                <option>USD (US Dollar)</option>
+                                <option>EUR (Euro)</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item">
+                            <span>Notifications</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3><i class="fa-solid fa-history"></i> Travel Preferences</h3>
+                        <div class="preference-tags">
+                            <span class="pref-tag">Beach Lover</span>
+                            <span class="pref-tag">Budget Conscious</span>
+                            <span class="pref-tag">Photography</span>
+                            <span class="pref-tag">Adventure</span>
+                            <span class="pref-tag">Food Enthusiast</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3><i class="fa-solid fa-info-circle"></i> About SmartTrip AI</h3>
+                        <p>Version: 2.0 (AI-Powered)</p>
+                        <p>Built with intelligent ReAct agents and real-time API integration for personalized travel
+                            planning.</p>
+                        <button class="btn-secondary" onclick="showToast('Checking for updates...', false)">Check
+                            Updates</button>
+                    </div>
+
+                    <div class="profile-section danger-section">
+                        <h3><i class="fa-solid fa-triangle-exclamation"></i> Danger Zone</h3>
+                        <button class="btn-danger"
+                            onclick="showToast('Contact support to delete account', false)">Delete Account</button>
+                        <button class="btn-danger" onclick="clearMemory(); showToast('Memory cleared!', false)">Clear
+                            All Data</button>
+                    </div>
+                </div>
+
+                <button class="btn-home-back" onclick="navigateTo('home'); return false;">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Home
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Application Javascript -->
+    <script src="/app.js?v=3"></script>
+</body>
+
+</html>

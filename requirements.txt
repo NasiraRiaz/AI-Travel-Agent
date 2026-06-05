@@ -1,0 +1,8 @@
+langchain
+langchain-core
+langchain-openai
+langgraph
+openai
+Flask
+python-dotenv
+requests
